@@ -26,6 +26,7 @@ Run on 11 December 2026 on a Mac Studio (M5 Max, 64 GB) with LM Studio (app 1.2.
 - On reasoning, qwen3.8-27b (100%, CI 91–100%) and gemma-4-e4b (98%, CI 87–100%) also overlap. qwen3.5-2b (65%, CI 50–78%) is clearly lower.
 - qwen3.5-2b had 13 replies cut off by max_tokens (6 code, 6 reasoning, 1 prompt). gemma-4-e4b had none.
 - No model beat PromptTinker's rule-based improver, which scores 8.0 with no model. The models scored 6.5, 6.2 and 4.9.
+- The reasoning puzzles are close to the ceiling for the two stronger models (100% and 98%), so this suite can't separate them. A harder puzzle set is the next improvement.
 - gemma-4-e4b ran at about 3× the speed of qwen3.8-27b (94 vs 32 tokens/s) and finished the whole benchmark in 23 minutes instead of 68.
 <!-- RESULTS:END -->
 
