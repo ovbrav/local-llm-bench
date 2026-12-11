@@ -10,7 +10,23 @@ writing prompts. It also measures how fast each one is. It works with any OpenAI
 ## Results
 
 <!-- RESULTS:START -->
-_Results from the first full run on the Mac Studio go here._
+Run on 11 December 2026 on a Mac Studio (M5 Max, 64 GB) with LM Studio (app 1.2.6+2, `lms` CLI f2451dc, MLX models). Temperature 0, max_tokens 8192, context 16384, one run per model.
+
+![results chart](results/chart.png)
+
+| Model | Code pass@1 | Reasoning | Prompt score (/10) | Tokens/s | First token | Median s/item | Total min |
+|---|---|---|---|---|---|---|---|
+| gemma-4-e4b 4-bit | 83% (25/30) | 98% (39/40) | 6.5 | 93.8 | 0.1 s | 11.5 | 23 |
+| qwen3.5-2b 4-bit | 20% (6/30) | 65% (26/40) | 4.9 | 309.9 | 0.0 s | 1.2 | 8 |
+| qwen3.8-27b 4-bit | 73% (22/30) | 100% (40/40) | 6.2 | 31.9 | 0.2 s | 22.2 | 68 |
+| PromptTinker offline (no model) | | | 8.0 | | | | |
+
+**Takeaways**
+- On coding, gemma-4-e4b (83%, 95% CI 66–93%) and qwen3.8-27b (73%, CI 56–86%) are not clearly different because their intervals overlap. All 7 of qwen3.8-27b's cut-off replies were coding tasks where it was still thinking at 8192 tokens.
+- On reasoning, qwen3.8-27b (100%, CI 91–100%) and gemma-4-e4b (98%, CI 87–100%) also overlap. qwen3.5-2b (65%, CI 50–78%) is clearly lower.
+- qwen3.5-2b had 13 replies cut off by max_tokens (6 code, 6 reasoning, 1 prompt). gemma-4-e4b had none.
+- No model beat PromptTinker's rule-based improver, which scores 8.0 with no model. The models scored 6.5, 6.2 and 4.9.
+- gemma-4-e4b ran at about 3× the speed of qwen3.8-27b (94 vs 32 tokens/s) and finished the whole benchmark in 23 minutes instead of 68.
 <!-- RESULTS:END -->
 
 ## What it tests
