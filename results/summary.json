@@ -1,0 +1,164 @@
+{
+  "gemma-4-e4b 4-bit": {
+    "items": 100,
+    "code": {
+      "n": 30,
+      "passed": 25,
+      "rate": 0.8333333333333334,
+      "ci": [
+        0.6643529481431982,
+        0.9266356575964831
+      ],
+      "truncated": 0,
+      "errors": 0,
+      "easy": 0.9,
+      "medium": 0.9,
+      "hard": 0.7
+    },
+    "reason": {
+      "n": 40,
+      "passed": 39,
+      "rate": 0.975,
+      "ci": [
+        0.8711834051199223,
+        0.9955732825922052
+      ],
+      "truncated": 0,
+      "errors": 0,
+      "no_answer": 0,
+      "by_kind": {
+        "clock": 1.0,
+        "combos": 1.0,
+        "knights": 1.0,
+        "letters": 0.8,
+        "ordering": 1.0,
+        "sequence": 1.0,
+        "shop": 1.0,
+        "weekday": 1.0
+      }
+    },
+    "prompt": {
+      "n": 30,
+      "mean": 6.456666666666667,
+      "sd": 0.87913881581424,
+      "valid_json": 1.0,
+      "baseline": 7.993333333333333,
+      "beats_baseline": 1
+    },
+    "speed": {
+      "tok_s_median": 93.775,
+      "ttft_median_s": 0.086,
+      "seconds_per_item_median": 11.504999999999999,
+      "total_minutes": 22.51855,
+      "completion_tokens_median": 1073.0
+    }
+  },
+  "qwen3.5-2b 4-bit": {
+    "items": 100,
+    "code": {
+      "n": 30,
+      "passed": 6,
+      "rate": 0.2,
+      "ci": [
+        0.09504978102401235,
+        0.37306047381027446
+      ],
+      "truncated": 6,
+      "errors": 0,
+      "easy": 0.4,
+      "medium": 0.2,
+      "hard": 0.0
+    },
+    "reason": {
+      "n": 40,
+      "passed": 26,
+      "rate": 0.65,
+      "ci": [
+        0.4950559699353738,
+        0.7786566682895086
+      ],
+      "truncated": 6,
+      "errors": 0,
+      "no_answer": 6,
+      "by_kind": {
+        "clock": 0.4,
+        "combos": 0.2,
+        "knights": 0.6,
+        "letters": 0.6,
+        "ordering": 0.8,
+        "sequence": 0.6,
+        "shop": 1.0,
+        "weekday": 1.0
+      }
+    },
+    "prompt": {
+      "n": 30,
+      "mean": 4.9366666666666665,
+      "sd": 1.7217639978718966,
+      "valid_json": 0.9333333333333333,
+      "baseline": 7.993333333333333,
+      "beats_baseline": 1
+    },
+    "speed": {
+      "tok_s_median": 309.94,
+      "ttft_median_s": 0.038,
+      "seconds_per_item_median": 1.2115,
+      "total_minutes": 7.7603,
+      "completion_tokens_median": 363.0
+    }
+  },
+  "qwen3.8-27b 4-bit": {
+    "items": 100,
+    "code": {
+      "n": 30,
+      "passed": 22,
+      "rate": 0.7333333333333333,
+      "ci": [
+        0.5555169795568831,
+        0.8581750444608938
+      ],
+      "truncated": 7,
+      "errors": 0,
+      "easy": 0.9,
+      "medium": 0.7,
+      "hard": 0.6
+    },
+    "reason": {
+      "n": 40,
+      "passed": 40,
+      "rate": 1.0,
+      "ci": [
+        0.9123754607496077,
+        1.0
+      ],
+      "truncated": 0,
+      "errors": 0,
+      "no_answer": 0,
+      "by_kind": {
+        "clock": 1.0,
+        "combos": 1.0,
+        "knights": 1.0,
+        "letters": 1.0,
+        "ordering": 1.0,
+        "sequence": 1.0,
+        "shop": 1.0,
+        "weekday": 1.0
+      }
+    },
+    "prompt": {
+      "n": 30,
+      "mean": 6.223333333333334,
+      "sd": 0.9950509719514922,
+      "valid_json": 1.0,
+      "baseline": 7.993333333333333,
+      "beats_baseline": 2
+    },
+    "speed": {
+      "tok_s_median": 31.91,
+      "ttft_median_s": 0.203,
+      "seconds_per_item_median": 22.1985,
+      "total_minutes": 68.0168,
+      "completion_tokens_median": 703.5
+    }
+  }
+}
