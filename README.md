@@ -55,7 +55,7 @@ and replies that ignored the answer format.
 ## Use it
 
 ```bash
-pip install "git+https://github.com/ovbrav/local-llm-bench"    # Python 3.9+
+pip install "git+https://github.com/ovbrav/local-llm-bench"    # Python 3.10+
 llmbench demo                                     # fake offline model, see how it works
 llmbench models                                   # what LM Studio has
 llmbench run --model qwen3.8-27b                  # one model

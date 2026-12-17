@@ -9,7 +9,7 @@ description = "Benchmark local LLMs (LM Studio, Ollama, llama.cpp) on coding, re
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["prompttinker @ git+https://github.com/ovbrav/prompttinker"]
 
 [project.optional-dependencies]
