@@ -5,7 +5,7 @@ it as a strong prompt, using PromptTinker's own AI instructions. The result is
 scored with PromptTinker's deterministic rule-based checker (0-10). The
 baseline is PromptTinker's offline improver, which uses no model at all.
 
-The ideas are PromptTinker's held-out set (data/prompt_ideas.csv), which was
+The ideas are PromptTinker's held-out set (llmbench/data/prompt_ideas.csv), which was
 never used to tune PromptTinker.
 
 Caveat: the checker rewards structure (role, task, constraints, format), not
@@ -25,7 +25,7 @@ from prompttinker.ai import SYSTEM_PROMPT
 
 from ..grading import strip_thinking
 
-DATA = Path(__file__).resolve().parents[2] / "data" / "prompt_ideas.csv"
+DATA = Path(__file__).resolve().parents[1] / "data" / "prompt_ideas.csv"
 
 
 def build(path: Path = DATA) -> list:

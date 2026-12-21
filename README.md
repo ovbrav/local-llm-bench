@@ -55,7 +55,8 @@ and replies that ignored the answer format.
 ## Use it
 
 ```bash
-pip install "git+https://github.com/ovbrav/local-llm-bench"    # Python 3.10+
+python3 -m venv .venv && source .venv/bin/activate              # Python 3.10+
+pip install "llmbench[chart] @ git+https://github.com/ovbrav/local-llm-bench"
 llmbench demo                                     # fake offline model, see how it works
 llmbench models                                   # what LM Studio has
 llmbench run --model qwen3.8-27b                  # one model
@@ -65,7 +66,8 @@ llmbench report                                   # rebuild results/SUMMARY.md +
 ```
 
 Results are saved one line per item in `results/runs/<model>.jsonl` as they finish. An interrupted run
-continues where it stopped. Use `--base-url http://localhost:11434/v1` for Ollama.
+continues where it stopped. For Ollama, put the server address before the command:
+`llmbench --base-url http://localhost:11434/v1 run --model llama3.1`.
 
 ## How it works
 
@@ -78,7 +80,7 @@ llmbench/
   report.py      summary table, confidence intervals, chart
 ```
 
-`pytest` runs 74 tests, including checks of the benchmark itself (every reference solution passes, every
+`pytest` (in a clone, after `pip install -e ".[dev]"`) runs 74 tests, including checks of the benchmark itself (every reference solution passes, every
 logic puzzle has one answer, and the puzzle set is identical on every run).
 
 ## License

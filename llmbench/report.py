@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import statistics
+import sys
 from pathlib import Path
 
 # Categorical colors, fixed order: model N always gets slot N.
@@ -164,5 +165,8 @@ def write_report(run_dir: Path, out_dir: Path, make_chart: bool = True) -> dict:
     (out_dir / "summary.json").write_text(json.dumps(summaries, indent=2), encoding="utf-8")
     (out_dir / "SUMMARY.md").write_text(markdown(summaries), encoding="utf-8")
     if make_chart and summaries:
-        chart(summaries, out_dir / "chart.png")
+        try:
+            chart(summaries, out_dir / "chart.png")
+        except ModuleNotFoundError as exc:
+            print(f"No chart: {exc.name} is not installed (pip install matplotlib).", file=sys.stderr)
     return summaries

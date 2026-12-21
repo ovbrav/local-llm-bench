@@ -22,6 +22,9 @@ llmbench = "llmbench.cli:main"
 [tool.setuptools]
 packages = ["llmbench", "llmbench.suites"]
 
+[tool.setuptools.package-data]
+llmbench = ["data/*.csv"]
+
 [tool.ruff]
 line-length = 120
 target-version = "py39"

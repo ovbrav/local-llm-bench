@@ -14,3 +14,7 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: pytest -q
+      - name: README install (not editable) and demo, outside the repo
+        run: |
+          python -m venv /tmp/user && /tmp/user/bin/pip install -q .
+          cd /tmp && /tmp/user/bin/llmbench demo
